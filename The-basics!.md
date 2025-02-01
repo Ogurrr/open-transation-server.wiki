@@ -1,1 +1,0 @@
-On this page, I would like to show you how to get started with this library.
