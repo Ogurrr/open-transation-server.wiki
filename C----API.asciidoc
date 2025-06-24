@@ -3,37 +3,26 @@
 == General Description
 The `Translation` class is responsible for managing translations of texts in various languages. It allows adding new languages, storing translations, and selecting a preferred language. Translations are fetched based on a key that maps to the appropriate phrase in different languages. The class also provides methods for printing translations to standard output streams (`std::cout`, `std::cerr`, `std::clog`).
 
-== `TranslationLanguage` Structure
-
-[source,c++]
-----
-struct TranslationLanguage {
-    std::string name; // Name of the language
-    std::string prefix; // Language prefix (e.g., "en" for English)
-    std::unordered_map<std::string, std::string> translations; // Translations for this language
-};
-----
-
-=== Members:
-* `name`: The name of the language (e.g., "English", "Polish").
-* `prefix`: A language prefix used to identify the language, e.g., "en", "pl".
-* `translations`: A map where the keys are phrases to be translated, and the values are translations in the specified language.
-
 == Constructor
 
-=== `Translation(std::string defaultLanguage_)`
+=== `Translation(std::string defaultLanguage_, bool throwing)`
 The constructor of the `Translation` class initializes the default language and the preferred language, which is set based on the system's locale.
 
 ==== Parameters:
 * `defaultLanguage_`: The default language to be used when the preferred language is unavailable.
+* 'throwing': A variable that defines whether an exception should be thrown in case of library errors.
 
 == Methods
 
-=== `void addLanguage(TranslationLanguage language)`
+=== 'void addLanguage(std::string language,std::string prefix);`
 Adds a new language to the translation system. The language is stored in the `languages` map and is accessible by its prefix.
 
 ==== Parameters:
-* `language`: A `TranslationLanguage` structure that contains information about the new language.
+* `language`: std::string that contain name of language
+* `prefix`: std::string that contain prefix of language
+
+==== Notes:
+* If throwing == true, will throw std::invalid_argument.
 
 === `std::string getByKey(std::string key)`
 Returns the translation for the provided key based on the preferred language. If a translation is not available in the preferred language, the default language is used.
@@ -86,18 +75,11 @@ int main() {
     Translation translator("en");
 
     // Add the Polish language
-    TranslationLanguage pl;
-    pl.name = "Polish";
-    pl.prefix = "pl";
-    pl.translations["hello"] = "cześć";
-    translator.addLanguage(pl);
-
-    // Add the English language
-    TranslationLanguage en;
-    en.name = "English";
-    en.prefix = "en";
-    en.translations["hello"] = "hello";
-    translator.addLanguage(en);
+    translator.addLanguage("Polish",pl);
+    translator.addLanguage("English",en);
+    
+    translator.addPhrase("hello","cześć","Polish");
+    translator.addPhrase("hello","hello","English");
 
     // Set the preferred language to Polish
     translator.changeLanguage("pl");
